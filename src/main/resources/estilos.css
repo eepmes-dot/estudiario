@@ -52,6 +52,19 @@
 }
 
 .text-field, .password-field {
-    -fx-pref-width: 280;
     -fx-background-radius: 8;
+}
+
+/* Cada columna del inicio */
+.seccion {
+    -fx-background-color: white;
+    -fx-background-radius: 12;
+    -fx-padding: 16;
+    -fx-effect: dropshadow(gaussian, rgba(27, 58, 75, 0.08), 12, 0.1, 0, 2);
+}
+
+.seccion-titulo {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1b3a4b;
 }

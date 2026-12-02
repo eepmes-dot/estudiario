@@ -38,4 +38,12 @@ public class TareaServicio {
                 EstadoTarea.PENDIENTE
         );
     }
+
+    public void eliminar(long usuarioId, long id) {
+        try {
+            tareas.eliminar(usuarioId, id);
+        } catch (RuntimeException e) {
+            throw new ValidacionException("No se ha podido borrar la tarea");
+        }
+    }
 }

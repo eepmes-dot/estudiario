@@ -19,6 +19,13 @@ public class SesionServicio {
         return sesiones.listar(usuarioId);
     }
 
+    // solo las de esa asignatura (la que está marcada en la lista)
+    public List<SesionEstudio> listar(long usuarioId, long asignaturaId) {
+        return sesiones.listar(usuarioId).stream()
+                .filter(sesion -> sesion.getAsignaturaId() == asignaturaId)
+                .toList();
+    }
+
     // --- alta ---
     // minutos tiene que ser un número entre 1 y 600 (el CHECK de la tabla)
     public SesionEstudio crear(long usuarioId, long asignaturaId, String minutosTexto) {
@@ -45,5 +52,13 @@ public class SesionServicio {
                 LocalDate.now(),
                 null
         );
+    }
+
+    public void eliminar(long usuarioId, long id) {
+        try {
+            sesiones.eliminar(usuarioId, id);
+        } catch (RuntimeException e) {
+            throw new ValidacionException("No se ha podido borrar la sesión");
+        }
     }
 }

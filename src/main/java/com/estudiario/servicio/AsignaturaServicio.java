@@ -37,4 +37,12 @@ public class AsignaturaServicio {
             throw new ValidacionException("Ya tienes una asignatura con ese nombre");
         }
     }
+
+    // no se borra si todavía tiene tareas o sesiones (integridad de las tablas)
+    public void eliminar(long usuarioId, long id) {
+        if (asignaturas.tieneTareas(usuarioId, id) || asignaturas.tieneSesiones(usuarioId, id)) {
+            throw new ValidacionException("Borra primero las tareas y las sesiones de esta asignatura");
+        }
+        asignaturas.eliminar(usuarioId, id);
+    }
 }
