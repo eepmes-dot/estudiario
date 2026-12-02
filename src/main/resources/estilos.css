@@ -1,0 +1,57 @@
+/* Fondo y letra de toda la ventana */
+.root {
+    -fx-font-family: "Segoe UI", sans-serif;
+    -fx-font-size: 14px;
+    -fx-background-color: #f3f5f7;
+}
+
+/* Columna principal */
+.pantalla {
+    -fx-padding: 24;
+    -fx-spacing: 10;
+}
+
+/* Título Estudiario / Hola, Ana */
+.titulo {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1b3a4b;
+}
+
+/* Botón principal: Entrar, Añadir, Registrar sesión */
+.boton-primario {
+    -fx-background-color: #2c5f8a;
+    -fx-text-fill: white;
+    -fx-background-radius: 8;
+    -fx-padding: 8 16;
+}
+
+.boton-primario:hover {
+    -fx-background-color: #244f73;
+}
+
+/* Botón secundario: Registrarse, Cerrar sesión */
+.boton-secundario {
+    -fx-background-color: #e7eef3;
+    -fx-text-fill: #1b3a4b;
+    -fx-background-radius: 8;
+    -fx-padding: 8 16;
+}
+
+/* Errores debajo de los botones */
+.mensaje-error {
+    -fx-text-fill: #9b2c2c;
+}
+
+/* Listas */
+.list-view {
+    -fx-background-color: white;
+    -fx-background-radius: 8;
+    -fx-border-color: #e4e8ec;
+    -fx-border-radius: 8;
+}
+
+.text-field, .password-field {
+    -fx-pref-width: 280;
+    -fx-background-radius: 8;
+}
